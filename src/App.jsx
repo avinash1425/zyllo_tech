@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { LEGACY_REDIRECTS } from "@/lib/legacy-redirects";
 import SiteChrome from "@/components/SiteChrome";
 import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 import ScrollToTopOnRoute from "@/components/ScrollToTopOnRoute";
@@ -53,6 +54,10 @@ export default function App() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="/login" element={<Login />} />
+            {/* Old URLs from the previous site (src/lib/legacy-redirects.js) */}
+            {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

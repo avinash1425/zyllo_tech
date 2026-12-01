@@ -27,12 +27,16 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@prerenderer/renderer-puppeteer": "^1.2.4",
+    "@prerenderer/rollup-plugin": "^0.3.12",
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.20.0",
     "eslint": "^9",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.14.0",
+    "puppeteer": "^24.43.1",
     "tailwindcss": "^4",
     "vite": "^6.0.0"
   },

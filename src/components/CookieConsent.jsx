@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import LegalModal from "@/components/LazyLegalModal";
 import { PRIVACY_LAST_UPDATED, PRIVACY_SECTIONS } from "@/data/legal-content";
 import { getConsent, OPEN_COOKIE_SETTINGS_EVENT, setConsent } from "@/lib/consent";
+import { IS_PRERENDER } from "@/lib/prerender";
 
 // Structure referenced directly from gcoman.com's own cookie banner — a
 // compact centered pill with a gradient border, not a full-width card.
@@ -17,7 +18,8 @@ export default function CookieConsent() {
   const [showPolicy, setShowPolicy] = useState(false);
 
   useEffect(() => {
-    if (!getConsent()) {
+    // Never bake the banner into the build-time prerendered HTML.
+    if (!getConsent() && !IS_PRERENDER) {
       const timer = setTimeout(() => setVisible(true), 600);
       return () => clearTimeout(timer);
     }

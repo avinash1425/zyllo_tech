@@ -6,14 +6,15 @@ import {
   OG_IMAGE_PATH,
   DEFAULT_DESCRIPTION,
   HOME_TITLE,
+  SAME_AS,
 } from "@/lib/site-config";
 import { SERVICE_COUNTRIES } from "@/data/service-areas";
 
 // Site-wide Organization + WebSite schema. The address is the office on the
 // company signboard; areaServed lists the countries the services are offered
-// to remotely and does not claim any other office. Add "sameAs" (real
-// LinkedIn/X/etc. URLs) once confirmed; guessing would be worse than
-// omitting it. Keep in sync with the static copy in index.html.
+// to remotely and does not claim any other office. "sameAs" lists only the
+// profiles Zyllo Tech owns (SAME_AS in site-config.js); guessing would be
+// worse than omitting one. Keep in sync with the static copy in index.html.
 //
 // The meta tags are site-wide defaults, the same as the static fallback in
 // index.html. Each page's <Seo> overrides them; they only show in the moment
@@ -32,6 +33,7 @@ export default function OrganizationJsonLd() {
         logo: `${SITE_URL}${OG_IMAGE_PATH}`,
         description: DEFAULT_DESCRIPTION,
         email: "info@zyllotech.com",
+        sameAs: SAME_AS,
         address: {
           "@type": "PostalAddress",
           streetAddress:
@@ -74,7 +76,7 @@ export default function OrganizationJsonLd() {
   };
 
   return (
-    <Helmet>
+    <Helmet defer={false}>
       <meta name="description" content={DEFAULT_DESCRIPTION} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={SITE_NAME} />

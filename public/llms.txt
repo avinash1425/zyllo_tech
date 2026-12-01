@@ -36,3 +36,4 @@ This file follows the llms.txt convention (https://llmstxt.org) to help AI assis
 - Full legal name: Zyllo Tech Software Solutions Private Limited.
 - robots.txt explicitly allows major AI assistant and answer-engine crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-Web, anthropic-ai, PerplexityBot, Perplexity-User, Google-Extended, CCBot).
 - Machine-readable sitemap: /sitemap.xml
+- Full text of every service page, including FAQs: /llms-full.txt

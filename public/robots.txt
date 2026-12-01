@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /login
+Disallow: /employee
+Disallow: /dashboard
+Disallow: /signup
 Disallow: /api
 
 # AI assistants and answer engines (AEO/GEO): explicitly welcomed so

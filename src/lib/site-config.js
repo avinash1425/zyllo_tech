@@ -23,3 +23,14 @@ export const DEFAULT_DESCRIPTION =
 export const HOME_TITLE = "Custom Software & AI Development Company | Zyllo Tech";
 
 export const OG_IMAGE_PATH = "/zyllo-logo.png";
+
+// Official profiles, used as Organization "sameAs" (tells Google and AI
+// assistants which social accounts belong to this company). Only accounts
+// Zyllo Tech owns; keep in sync with SOCIAL_LINKS in Footer.jsx and the
+// static copy in index.html.
+export const SAME_AS = [
+  "https://www.linkedin.com/company/zyllo-tech/",
+  "https://www.instagram.com/zyllotechsoftwaresolutions/",
+  "https://www.youtube.com/@zylloTechSoftwareSolutions",
+  "https://x.com/ZylloS85154",
+];

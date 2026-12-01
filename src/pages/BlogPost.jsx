@@ -13,6 +13,7 @@ import Seo from "@/components/Seo";
 import ArticleJsonLd from "@/components/ArticleJsonLd";
 import NotFoundView from "@/components/NotFoundView";
 import PageLoading from "@/components/PageLoading";
+import { IS_PRERENDER } from "@/lib/prerender";
 
 function estimateReadTime(content) {
   const words = (content || "").trim().split(/\s+/).filter(Boolean).length;
@@ -46,7 +47,8 @@ export default function BlogPostPage() {
   const published = Boolean(post && post.status === "published");
 
   useEffect(() => {
-    if (published) recordView(slug);
+    // The build-time prerender is not a reader; never count it.
+    if (published && !IS_PRERENDER) recordView(slug);
   }, [published, slug]);
 
   if (loading) return <PageLoading />;

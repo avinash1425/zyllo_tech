@@ -1,5 +1,7 @@
 // Replaces Next metadata / generateMetadata. Render <Seo ... /> in each page.
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import { markSeoMounted } from "@/lib/prerender";
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, OG_IMAGE_PATH } from "@/lib/site-config";
 
 export default function Seo({
@@ -16,8 +18,16 @@ export default function Seo({
   const fullTitle = absoluteTitle || (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
   const url = path != null ? `${SITE_URL}${path}` : undefined;
   const img = image?.startsWith("http") ? image : `${SITE_URL}${image}`;
+  // Tells the build-time prerender this page's head and body are committed
+  // (it still waits for pending data loads). No-op for visitors.
+  useEffect(() => {
+    markSeoMounted();
+  });
   return (
-    <Helmet>
+    // defer={false}: commit head tags synchronously. The default waits for
+    // requestAnimationFrame, which stalls in headless Puppeteer and would
+    // save pages with the home page's default <title>.
+    <Helmet defer={false}>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       {noindex && <meta name="robots" content="noindex,nofollow" />}

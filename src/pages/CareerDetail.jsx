@@ -9,6 +9,7 @@ import Seo from "@/components/Seo";
 import JobPostingJsonLd from "@/components/JobPostingJsonLd";
 import NotFoundView from "@/components/NotFoundView";
 import PageLoading from "@/components/PageLoading";
+import { IS_PRERENDER } from "@/lib/prerender";
 
 async function getJob(id) {
   const { data, error } = await supabase
@@ -42,7 +43,8 @@ export default function CareerDetail() {
   const jobId = job?.id;
 
   useEffect(() => {
-    if (open) recordApplicationView(jobId);
+    // The build-time prerender is not a visitor; never count it.
+    if (open && !IS_PRERENDER) recordApplicationView(jobId);
   }, [open, jobId]);
 
   if (loading) return <PageLoading />;

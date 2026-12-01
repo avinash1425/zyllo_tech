@@ -65,7 +65,7 @@ export default function JobPostingJsonLd({ job }) {
   };
 
   return (
-    <Helmet>
+    <Helmet defer={false}>
       <script type="application/ld+json">{JSON.stringify(data)}</script>
     </Helmet>
   );
