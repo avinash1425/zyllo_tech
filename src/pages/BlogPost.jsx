@@ -64,6 +64,7 @@ export default function BlogPostPage() {
         path={`/blog/${post.slug}`}
         image={image}
         type="article"
+        breadcrumbs={[["Blog", "/blog"], [post.title, `/blog/${post.slug}`]]}
       />
       <ArticleJsonLd post={post} />
       <PageHero

@@ -17,9 +17,10 @@ export default function CareersPage() {
   return (
     <>
       <Seo
-        title="Careers"
-        description="Join the team building software at Zyllo Tech. Explore open roles and the benefits of working with us."
+        title="Careers: Software Jobs & Internships in Guntur"
+        description="Open developer, QA, design and internship roles at Zyllo Tech in Guntur, Andhra Pradesh. See current openings, how we hire and why people join us."
         path="/careers"
+        breadcrumbs={[["Careers", "/careers"]]}
       />
 
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#0b1230] via-[#101a3a] to-[#173a52] px-6 pb-10 pt-10 text-center sm:pb-12 sm:pt-12">

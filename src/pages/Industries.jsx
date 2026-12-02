@@ -13,6 +13,7 @@ export default function IndustriesPage() {
         title="Industries We Serve: Healthcare, Finance, Retail"
         description="Zyllo Tech builds software for startups, healthcare, finance, retail, logistics, and more — solutions shaped around how each industry actually works."
         path="/industries"
+        breadcrumbs={[["Industries", "/industries"]]}
        />
       <PageHero
         breadcrumbLabel="Industries"

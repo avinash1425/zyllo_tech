@@ -9,9 +9,10 @@ export default function BlogPage() {
   return (
     <>
       <Seo 
-        title="Blog"
-        description="Practical notes on engineering, design, AI, and product strategy from the Zyllo Tech team."
+        title="Software Development & AI Blog"
+        description="Practical articles on custom software, web and mobile development, AI and product strategy from the Zyllo Tech team in Guntur, India."
         path="/blog"
+        breadcrumbs={[["Blog", "/blog"]]}
        />
       <PageHero
         breadcrumbLabel="Blog"

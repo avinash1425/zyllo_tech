@@ -28,6 +28,7 @@ export default function AboutPage() {
         title="About Us: Software Development Company in India"
         description="Zyllo Tech is a software development company in Guntur, India, partnering remotely with businesses worldwide to design, build and support digital products."
         path="/about"
+        breadcrumbs={[["About", "/about"]]}
       >
         <script type="application/ld+json">{JSON.stringify(FAQ_JSON_LD)}</script>
       </Seo>

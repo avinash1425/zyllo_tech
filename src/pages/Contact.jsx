@@ -24,6 +24,7 @@ export default function ContactPage() {
         title="Contact Us: Start Your Software or AI Project"
         description="Talk to Zyllo Tech about your custom software, web, mobile app or AI project. Based in Guntur, India, working remotely worldwide. Reply within one business day."
         path="/contact"
+        breadcrumbs={[["Contact", "/contact"]]}
       >
         <script type="application/ld+json">{JSON.stringify(FAQ_JSON_LD)}</script>
       </Seo>

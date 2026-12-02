@@ -50,11 +50,16 @@ export default function CareerDetail() {
   if (loading) return <PageLoading />;
   if (!open) return <NotFoundView />;
 
-  const description = `Apply for the ${job.title} role at Zyllo Tech — ${job.location} · ${job.employment_type}.`;
+  const description = `Zyllo Tech is hiring a ${job.title}: ${job.location} · ${job.employment_type}. Read the role details and apply online.`;
 
   return (
     <>
-      <Seo title={`Apply — ${job.title}`} description={description} path={`/careers/${job.id}`} />
+      <Seo
+        title={`${job.title} Job`}
+        description={description}
+        path={`/careers/${job.id}`}
+        breadcrumbs={[["Careers", "/careers"], [job.title, `/careers/${job.id}`]]}
+      />
       <JobPostingJsonLd job={job} />
       <PageHero
         eyebrow={job.department}

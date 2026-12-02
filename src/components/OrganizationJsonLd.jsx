@@ -9,6 +9,7 @@ import {
   SAME_AS,
 } from "@/lib/site-config";
 import { SERVICE_COUNTRIES } from "@/data/service-areas";
+import { CONTACT_INFO, MAP_OPEN_URL } from "@/data/contact-info";
 
 // Site-wide Organization + WebSite schema. The address is the office on the
 // company signboard; areaServed lists the countries the services are offered
@@ -32,7 +33,9 @@ export default function OrganizationJsonLd() {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}${OG_IMAGE_PATH}`,
         description: DEFAULT_DESCRIPTION,
-        email: "info@zyllotech.com",
+        email: CONTACT_INFO.email,
+        telephone: "+91-70757-73680",
+        hasMap: MAP_OPEN_URL,
         sameAs: SAME_AS,
         address: {
           "@type": "PostalAddress",
@@ -57,7 +60,8 @@ export default function OrganizationJsonLd() {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
-          email: "info@zyllotech.com",
+          email: CONTACT_INFO.email,
+          telephone: "+91-70757-73680",
           url: `${SITE_URL}/contact`,
           availableLanguage: "English",
           areaServed: "Worldwide",

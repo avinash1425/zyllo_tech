@@ -13,10 +13,25 @@ export default function Seo({
   image = OG_IMAGE_PATH,
   type = "website",
   noindex = false,
+  // Optional trail below Home, e.g. [["Blog", "/blog"], ["Post title", "/blog/x"]].
+  // Emits BreadcrumbList structured data matching the visible breadcrumb.
+  breadcrumbs,
   children,
 }) {
   const fullTitle = absoluteTitle || (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
   const url = path != null ? `${SITE_URL}${path}` : undefined;
+  const breadcrumbJsonLd = breadcrumbs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [["Home", "/"], ...breadcrumbs].map(([name, p], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          item: `${SITE_URL}${p}`,
+        })),
+      }
+    : null;
   const img = image?.startsWith("http") ? image : `${SITE_URL}${image}`;
   // Tells the build-time prerender this page's head and body are committed
   // (it still waits for pending data loads). No-op for visitors.
@@ -42,6 +57,9 @@ export default function Seo({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={img} />
+      {breadcrumbJsonLd && (
+        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+      )}
       {children}
     </Helmet>
   );

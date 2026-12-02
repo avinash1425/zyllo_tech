@@ -14,6 +14,7 @@ export default function PortfolioPage() {
         title="Portfolio: Web, Mobile, AI & Cloud Projects"
         description="A look at the kind of web, mobile, AI, and cloud projects Zyllo Tech builds — from featured work to case studies and our development process."
         path="/portfolio"
+        breadcrumbs={[["Portfolio", "/portfolio"]]}
        />
       <PageHero
         breadcrumbLabel="Portfolio"

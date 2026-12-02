@@ -26,6 +26,14 @@ function toSchemaEmploymentType(raw) {
   return EMPLOYMENT_TYPE_MAP[key] || "FULL_TIME";
 }
 
+// A role titled "... Intern ..." is an internship even when its type field
+// says Full-time (e.g. a full-time internship): list both.
+function employmentTypes(job) {
+  const type = toSchemaEmploymentType(job.employment_type);
+  if (type !== "INTERN" && /\bintern(ship)?\b/i.test(job.title || "")) return [type, "INTERN"];
+  return type;
+}
+
 // Google for Jobs requires a validThrough date or treats the posting as
 // stale after ~30 days. job_postings has no explicit expiry column, so
 // this uses a rolling 90-day window from created_at as a reasonable
@@ -39,6 +47,33 @@ function getValidThrough(createdAt) {
   return validThrough.toISOString();
 }
 
+// job.location is free text such as "Work From Office (Guntur)" or "Remote".
+// Google for Jobs needs a structured address with a country, so on-site roles
+// get the Guntur office address (the only office) and remote roles are marked
+// TELECOMMUTE, open to applicants in India.
+const OFFICE_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress:
+    "R V Plaza, Door No. 134-77/1, 3rd Floor, Gayathri Nagar, Phase-2, Mahatma Gandhi Inner Ring Road",
+  addressLocality: "Guntur",
+  addressRegion: "Andhra Pradesh",
+  postalCode: "522034",
+  addressCountry: "IN",
+};
+
+function locationFields(rawLocation) {
+  const loc = (rawLocation || "").toLowerCase();
+  const remote = /remote|work from home|wfh/.test(loc);
+  const onsite = !remote || /hybrid|office|guntur/.test(loc);
+  const fields = {};
+  if (onsite) fields.jobLocation = { "@type": "Place", address: OFFICE_ADDRESS };
+  if (remote) {
+    fields.jobLocationType = "TELECOMMUTE";
+    fields.applicantLocationRequirements = { "@type": "Country", name: "India" };
+  }
+  return fields;
+}
+
 export default function JobPostingJsonLd({ job }) {
   const data = {
     "@context": "https://schema.org",
@@ -47,20 +82,16 @@ export default function JobPostingJsonLd({ job }) {
     description: job.description || `${job.title} at ${LEGAL_NAME}.`,
     datePosted: job.created_at || undefined,
     validThrough: getValidThrough(job.created_at),
-    employmentType: toSchemaEmploymentType(job.employment_type),
+    employmentType: employmentTypes(job),
     hiringOrganization: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: LEGAL_NAME,
       sameAs: SITE_URL,
       logo: `${SITE_URL}${OG_IMAGE_PATH}`,
     },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: job.location || undefined,
-      },
-    },
+    ...locationFields(job.location),
+    url: `${SITE_URL}/careers/${job.id}`,
     directApply: true,
   };
 

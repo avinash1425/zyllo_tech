@@ -25,6 +25,7 @@ export default function ServicesPage() {
         title="Software Development Services: Web, Mobile & AI"
         description="Custom software, web, mobile app, AI, cloud, QA and cybersecurity services from Zyllo Tech, one team in India delivering remotely to businesses worldwide."
         path="/services"
+        breadcrumbs={[["Services", "/services"]]}
       >
         <script type="application/ld+json">{JSON.stringify(FAQ_JSON_LD)}</script>
       </Seo>
