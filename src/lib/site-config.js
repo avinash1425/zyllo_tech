@@ -22,7 +22,15 @@ export const DEFAULT_DESCRIPTION =
 // Homepage <title>. Also the static fallback <title> in index.html.
 export const HOME_TITLE = "Custom Software & AI Development Company | Zyllo Tech";
 
-export const OG_IMAGE_PATH = "/zyllo-logo.png";
+// Company logo, used as the "logo" in structured data.
+export const LOGO_PATH = "/zyllo-logo.png";
+
+// 1200x630 picture shown when a page is shared (og:image / twitter:image).
+// Regenerate with: node scripts/make-og-image.mjs
+export const OG_IMAGE_PATH = "/og-image.png";
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_ALT = "Zyllo Tech: custom software, web, mobile app and AI development";
 
 // Official profiles, used as Organization "sameAs" (tells Google and AI
 // assistants which social accounts belong to this company). Only accounts

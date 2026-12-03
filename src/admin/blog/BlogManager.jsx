@@ -153,12 +153,18 @@ function PostForm({ post, onClose }) {
             <label htmlFor="content" className="mb-1.5 block text-sm font-medium text-[#2b303b]">
               Content
             </label>
+            <p id="content-hint" className="mb-1.5 text-xs text-[#676b7a]">
+              Leave a blank line between paragraphs. Start a line with &quot;## &quot; for a heading,
+              &quot;### &quot; for a subheading, &quot;- &quot; for a bullet or &quot;1. &quot; for a
+              numbered item. **bold** makes text bold; [text](/contact) makes a link.
+            </p>
             <textarea
               id="content"
               name="content"
-              rows={8}
+              rows={16}
+              aria-describedby="content-hint"
               defaultValue={post?.content ?? ""}
-              className="w-full resize-none rounded-lg border border-[#e7e9ee] px-3.5 py-2.5 text-sm text-[#2b303b] outline-none focus:border-[#1f4693]/60"
+              className="w-full resize-y rounded-lg border border-[#e7e9ee] px-3.5 py-2.5 text-sm text-[#2b303b] outline-none focus:border-[#1f4693]/60"
             />
           </div>
 

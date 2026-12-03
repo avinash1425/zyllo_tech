@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { SITE_URL, SITE_NAME, OG_IMAGE_PATH } from "@/lib/site-config";
+import { SITE_URL, SITE_NAME, OG_IMAGE_PATH, LOGO_PATH } from "@/lib/site-config";
 
 // Article structured data for a single published blog post. Only uses
 // fields the post row actually has (see blog/[slug]/page.js's select) —
@@ -26,7 +26,7 @@ export default function ArticleJsonLd({ post }) {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}${OG_IMAGE_PATH}` },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}${LOGO_PATH}` },
     },
     mainEntityOfPage: {
       "@type": "WebPage",

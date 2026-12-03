@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { SITE_URL, LEGAL_NAME, OG_IMAGE_PATH } from "@/lib/site-config";
+import { SITE_URL, LEGAL_NAME, LOGO_PATH } from "@/lib/site-config";
 
 // schema.org JobPosting requires employmentType from a fixed enum, but
 // employment_type in job_postings is a free-text admin field (see
@@ -88,7 +88,7 @@ export default function JobPostingJsonLd({ job }) {
       "@id": `${SITE_URL}/#organization`,
       name: LEGAL_NAME,
       sameAs: SITE_URL,
-      logo: `${SITE_URL}${OG_IMAGE_PATH}`,
+      logo: `${SITE_URL}${LOGO_PATH}`,
     },
     ...locationFields(job.location),
     url: `${SITE_URL}/careers/${job.id}`,

@@ -2,7 +2,15 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { markSeoMounted } from "@/lib/prerender";
-import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, OG_IMAGE_PATH } from "@/lib/site-config";
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_DESCRIPTION,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_ALT,
+} from "@/lib/site-config";
 
 export default function Seo({
   title,
@@ -33,6 +41,9 @@ export default function Seo({
       }
     : null;
   const img = image?.startsWith("http") ? image : `${SITE_URL}${image}`;
+  // Size and alt are only known for the default share image (public/og-image.png).
+  // Helmet takes no fragments, so each tag is its own conditional.
+  const isDefaultImage = img === `${SITE_URL}${OG_IMAGE_PATH}`;
   // Tells the build-time prerender this page's head and body are committed
   // (it still waits for pending data loads). No-op for visitors.
   useEffect(() => {
@@ -53,6 +64,9 @@ export default function Seo({
       <meta property="og:description" content={description} />
       {url && <meta property="og:url" content={url} />}
       <meta property="og:image" content={img} />
+      {isDefaultImage && <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />}
+      {isDefaultImage && <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />}
+      {isDefaultImage && <meta property="og:image:alt" content={OG_IMAGE_ALT} />}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />

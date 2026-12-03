@@ -20,7 +20,7 @@ export default function PortfolioPage() {
         breadcrumbLabel="Portfolio"
         eyebrow="Our Work"
         title="A look at what we build"
-        description="From early-stage MVPs to platforms serving thousands of users, here's the kind of work our team takes on."
+        description="From early-stage MVPs to full business platforms, here's the kind of work our team takes on."
         image="/protfolio.png"
         imageAlt="Zyllo Tech portfolio of work"
         primaryCta={{ label: "Start Your Project", href: "/contact" }}

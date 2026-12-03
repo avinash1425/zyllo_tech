@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useAsync } from "@/lib/use-async";
 import { safeImageUrl } from "@/lib/safe-image-url";
 import { SITE_URL, OG_IMAGE_PATH } from "@/lib/site-config";
+import BlogContent from "@/components/BlogContent";
 import Seo from "@/components/Seo";
 import ArticleJsonLd from "@/components/ArticleJsonLd";
 import NotFoundView from "@/components/NotFoundView";
@@ -101,8 +102,8 @@ export default function BlogPostPage() {
             </span>
           </div>
 
-          <div className="mt-8 whitespace-pre-line text-base leading-relaxed text-[#2b303b]">
-            {post.content || "This post doesn't have any content yet."}
+          <div className="mt-8">
+            <BlogContent content={post.content} />
           </div>
         </div>
       </section>
