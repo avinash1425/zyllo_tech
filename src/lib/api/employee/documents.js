@@ -38,11 +38,17 @@ export const checkDocumentFile = checkCertificateFile;
 
 const COLUMNS = "id, employee_id, category, title, storage_path, file_name, file_size, mime_type, uploaded_at";
 
-/** Employee: my documents (RLS returns only mine), newest first. */
+/**
+ * Employee: my own documents, newest first.
+ * Filtered to my employee id on purpose: RLS also lets HR/admin roles read everyone's documents
+ * (they see them under Employee master -> employee), so relying on RLS alone showed other
+ * employees' files in an admin's own My Profile.
+ */
 export async function listMyDocuments() {
-  const { data, error } = await supabase.from("ep_employee_documents").select(COLUMNS).order("uploaded_at", { ascending: false });
-  if (error) throw error;
-  return data ?? [];
+  const { data: me, error: meError } = await supabase.rpc("ep_me");
+  if (meError) throw meError;
+  if (!me?.employee_id) return [];
+  return listEmployeeDocuments(me.employee_id);
 }
 
 /** Admin: one employee's documents, newest first. */

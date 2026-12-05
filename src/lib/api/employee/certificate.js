@@ -79,12 +79,19 @@ export async function removeCertificate(employeeId) {
   return { ok: true };
 }
 
-/** Employee: my own certificate (RLS returns only my row), or null. */
+/**
+ * Employee: my own certificate, or null.
+ * Filtered to my employee id on purpose: RLS also lets HR/admin roles read every certificate,
+ * so relying on RLS alone could show another employee's certificate in an admin's own profile.
+ */
 export async function getMyCertificate() {
+  const { data: me, error: meError } = await supabase.rpc("ep_me");
+  if (meError) throw meError;
+  if (!me?.employee_id) return null;
   const { data, error } = await supabase
     .from("ep_internship_certificates")
     .select("employee_id, storage_path, file_name, file_size, mime_type, uploaded_at")
-    .limit(1)
+    .eq("employee_id", me.employee_id)
     .maybeSingle();
   if (error) throw error;
   return data ?? null;
