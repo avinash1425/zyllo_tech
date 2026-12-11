@@ -46,13 +46,20 @@ function render(payload: Payload): { subject: string; body: string } {
   switch (payload.type) {
     case "contact":
       return {
-        subject: `New enquiry from ${sanitizeHeader(d.full_name || d.name || "website visitor")}`,
+        subject: `New enquiry from ${sanitizeHeader(d.full_name || d.name || "website visitor")}${d.budget ? ` · ${sanitizeHeader(d.budget)}` : ""}${d.service ? ` · ${sanitizeHeader(d.service)}` : ""}`,
         body: [
           `Name: ${d.full_name || d.name || "-"}`,
           `Email: ${d.email || "-"}`,
           `Phone: ${d.phone || "-"}`,
           `Company: ${d.company || "-"}`,
           `Service: ${d.service || "-"}`,
+          `Budget: ${d.budget || "-"}`,
+          "",
+          `Lead source: ${d.lead_source || "-"}`,
+          `Landing page: ${d.landing_page || "-"}`,
+          `Converted on: ${d.conversion_page || "-"}`,
+          `Referrer: ${d.referrer || "-"}`,
+          `Campaign: ${d.campaign || "-"}`,
           "",
           "Message:",
           `${d.message || "-"}`,

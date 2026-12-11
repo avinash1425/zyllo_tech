@@ -41,6 +41,20 @@ const CONTACT_ITEMS = [
   { icon: Clock, label: "Response Time", value: "Within one business day", href: null },
 ];
 
+// /contact?service=<slug> (from the service-page CTAs) preselects the
+// matching option so the visitor doesn't re-state what they came for.
+const SERVICE_BY_SLUG = {
+  "web-development": "Web Development",
+  "mobile-app-development": "Mobile App Development",
+  "ui-ux-design": "UI/UX Design",
+  "cloud-solutions": "Cloud Solutions",
+  "ai-solutions": "AI Solutions",
+  "maintenance-support": "Maintenance & Support",
+  "cybersecurity-engineering": "Cybersecurity Engineering",
+  "quality-engineering-qa": "Quality Engineering & QA",
+  "product-strategy-consulting": "Product Strategy & Consulting",
+};
+
 const initialState = { status: "idle", message: "" };
 
 function RequiredMark() {
@@ -131,6 +145,12 @@ export default function ContactForm() {
   const [serviceError, setServiceError] = useState("");
   const [budget, setBudget] = useState("");
 
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("service");
+    const preset = slug && SERVICE_BY_SLUG[slug];
+    if (preset) setService(preset);
+  }, []);
+
   function handleSubmit(event) {
     if (!service) {
       event.preventDefault();
@@ -139,7 +159,7 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="relative overflow-hidden border-t border-[#d9dde2] bg-[#fafbfc] py-6 lg:py-8">
+    <section id="contact-form" className="relative scroll-mt-24 overflow-hidden border-t border-[#d9dde2] bg-[#fafbfc] py-6 lg:py-8">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#f96706]/8 blur-[110px]" />
         <div className="absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#1c2f4a]/8 blur-[110px]" />

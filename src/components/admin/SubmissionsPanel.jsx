@@ -68,6 +68,26 @@ export default function SubmissionsPanel() {
                 {row.phone ? ` · ${row.phone}` : ""}
                 {row.service ? ` · ${row.service}` : ""}
               </p>
+              {(row.budget || row.lead_source || row.attribution?.landing_page) && (
+                <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-medium">
+                  {row.budget && (
+                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-700">{row.budget}</span>
+                  )}
+                  {row.lead_source && (
+                    <span className="rounded-full bg-sky-50 px-2 py-0.5 text-sky-700">{row.lead_source}</span>
+                  )}
+                  {row.attribution?.landing_page && (
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground">
+                      landed on {row.attribution.landing_page}
+                    </span>
+                  )}
+                  {row.attribution?.utm_campaign && (
+                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700">
+                      {row.attribution.utm_campaign}
+                    </span>
+                  )}
+                </div>
+              )}
               <p className="mt-2 whitespace-pre-line text-sm text-foreground/90">{row.message}</p>
             </article>
           ))}

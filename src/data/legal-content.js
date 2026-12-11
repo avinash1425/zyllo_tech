@@ -20,7 +20,8 @@ export const PRIVACY_SECTIONS = [
     body: "Cookies and similar technologies help the website function and let us understand usage:",
     list: [
       "Essential storage — remembers your cookie-consent choice so we don't ask again.",
-      "Analytics (optional) — only set when you accept cookies, to measure traffic and improve the site.",
+      "Session storage — remembers, for the current browser tab only, how you reached our site (referring website, campaign tags, first page viewed), so that if you send us an enquiry we know which channel it came from.",
+      "Analytics cookies (optional) — only set when you accept cookies, to measure traffic and improve the site. If you decline, Google Analytics sets no cookies and receives only cookieless, anonymous signals (Google Consent Mode) that it uses to estimate aggregate traffic.",
     ],
     afterList:
       "You can accept or decline non-essential cookies via the banner, and clear cookies anytime in your browser.",

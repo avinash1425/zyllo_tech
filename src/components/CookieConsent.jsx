@@ -1,7 +1,7 @@
 import { CompatLink as Link } from "@/components/NextCompat";
 import { Cookie, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { initAnalytics } from "@/lib/analytics";
+import { updateConsent } from "@/lib/analytics";
 
 const STORAGE_KEY = "zyllo-cookie-consent";
 
@@ -22,7 +22,7 @@ export default function CookieConsent() {
       JSON.stringify({ choice, date: new Date().toISOString() })
     );
     setVisible(false);
-    if (choice === "accepted") initAnalytics();
+    updateConsent(choice);
   }
 
   if (!visible) return null;

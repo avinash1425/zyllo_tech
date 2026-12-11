@@ -6,6 +6,7 @@ import SEOHead, { breadcrumbSchema, serviceSchema, SITE_URL } from "@/components
 import FaqSection from "@/components/FaqSection";
 import PageHero from "@/components/PageHero";
 import OtherServices from "@/sections/OtherServices";
+import ContactCTA from "@/sections/ContactCTA";
 import NotFound from "@/pages/NotFound";
 import { CompatImage as Image } from "@/components/NextCompat";
 import { getServiceBySlug } from "@/data/services";
@@ -189,6 +190,15 @@ export default function ServiceDetailPage() {
           )}
         </>
       )}
+
+      {/* The service pages are the highest buyer-intent pages on the site;
+          they previously ended without any way to start a conversation. */}
+      <ContactCTA
+        heading={`Planning a ${service.title} project?`}
+        description="Share what you're building. Within one business day you get a reply from an engineer — not a sales script — with next steps and a realistic estimate range."
+        buttonLabel="Get a free estimate"
+        buttonHref={`/contact?service=${service.slug}#contact-form`}
+      />
 
       <OtherServices excludeSlug={service.slug} />
     </>

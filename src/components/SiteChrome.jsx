@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { usePathname } from "@/components/NextCompat";
 import { initAnalytics } from "@/lib/analytics";
+import { captureAttribution } from "@/lib/attribution";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -14,8 +15,10 @@ const FloatingWhatsApp = lazy(() => import("@/components/FloatingWhatsApp"));
 export default function SiteChrome({ children, user = undefined }) {
   const pathname = usePathname();
 
-  // No-op unless consent was already granted in a previous visit.
+  // Record the session's landing page / referrer / UTM tags before anything
+  // else, then start GA4 in Consent Mode (cookieless until "Accept").
   useEffect(() => {
+    captureAttribution();
     initAnalytics();
   }, []);
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
