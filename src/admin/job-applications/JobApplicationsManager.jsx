@@ -20,7 +20,7 @@ import {
   PackageCheck,
   Users,
 } from "lucide-react";
-import { HIRED_STATUSES, updateApplicationStatus, updateApplicationProspectRating } from "@/lib/api/admin/careers";
+import { FINAL_STATUSES, updateApplicationStatus, updateApplicationProspectRating } from "@/lib/api/admin/careers";
 import ResumeViewer from "../careers/applicants/ResumeViewer";
 import PageHeader from "../PageHeader";
 import EmptyState from "../EmptyState";
@@ -34,6 +34,7 @@ const STATUS_STYLES = {
   offer: "bg-[#173a52]/10 text-[#173a52]",
   hired: "bg-[#3089a6]/10 text-[#216478]",
   hired_intern: "bg-[#3089a6]/10 text-[#216478]",
+  internship_completed: "bg-[#173a52]/10 text-[#173a52]",
   rejected: "bg-red-50 text-red-600",
 };
 
@@ -45,14 +46,16 @@ const STATUS_LABELS = {
   offer: "Offer",
   hired: "Hired",
   hired_intern: "Hired as Intern",
+  internship_completed: "Internship Completed",
   rejected: "Rejected",
 };
 
-const PIPELINE = ["new", "reviewed", "shortlisted", "interview", "offer", "hired", "hired_intern"];
+const PIPELINE = ["new", "reviewed", "shortlisted", "interview", "offer", "hired", "hired_intern", "internship_completed"];
 const ALL_STATUSES = [...PIPELINE, "rejected"];
 
 function availableStatusOptions(currentStatus) {
-  if (HIRED_STATUSES.includes(currentStatus)) return [currentStatus];
+  if (FINAL_STATUSES.includes(currentStatus)) return [currentStatus];
+  if (currentStatus === "hired_intern") return ["hired_intern", "internship_completed"];
   if (currentStatus === "rejected") return ["rejected", "new"];
   const idx = PIPELINE.indexOf(currentStatus);
   return [...PIPELINE.slice(idx), "rejected"];
@@ -318,7 +321,7 @@ export default function JobApplicationsManager({ initialApplications, jobOptions
         { header: "Position", key: "position", width: 22 },
         { header: "Department", key: "department", width: 18 },
         { header: "Experience (yrs)", key: "experience", width: 14 },
-        { header: "Status", key: "status", width: 18 },
+        { header: "Status", key: "status", width: 22 },
         { header: "Prospect", key: "prospect", width: 12 },
         { header: "Applied", key: "applied", width: 14 },
       ];
@@ -916,7 +919,7 @@ export default function JobApplicationsManager({ initialApplications, jobOptions
               <select
                 id="modal-status"
                 value={viewing.status}
-                disabled={isPending || HIRED_STATUSES.includes(viewing.status)}
+                disabled={isPending || FINAL_STATUSES.includes(viewing.status)}
                 onChange={(e) => handleStatusChange(viewing.id, e.target.value)}
                 className="w-full rounded-lg border border-[#e7e9ee] px-3 py-2 text-sm font-medium text-[#2b303b] outline-none focus:border-[#1f4693]/60 disabled:opacity-50"
               >
@@ -926,7 +929,7 @@ export default function JobApplicationsManager({ initialApplications, jobOptions
                   </option>
                 ))}
               </select>
-              {HIRED_STATUSES.includes(viewing.status) && (
+              {FINAL_STATUSES.includes(viewing.status) && (
                 <p className="mt-1.5 text-xs text-[#676b7a]">{STATUS_LABELS[viewing.status]} is final and can&apos;t be changed.</p>
               )}
             </div>

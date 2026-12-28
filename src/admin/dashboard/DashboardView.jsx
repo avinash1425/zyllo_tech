@@ -39,7 +39,7 @@ export default function DashboardView({ data, onRefresh }) {
         <SolidKpiCard icon={MessageSquare} label="Contact submissions" value={totals.contactsTotal} hint="All time" from="#f7941e" to="#f96706" href="/admin/contacts" chip={`${today.contacts} today`} />
         <SolidKpiCard icon={Users} label="Job applicants" value={totals.applicantsTotal} hint="All time" from="#1f4693" to="#173a52" href="/admin/job-applications" chip={`${today.applicants} today`} />
         <SolidKpiCard icon={Briefcase} label="Open positions" value={totals.openPositions} hint={`${totals.totalPositions} total · ${plural(totals.totalOpenings, "opening", "openings")}`} from="#3089a6" to="#1f6f8b" href="/admin/careers" />
-        <SolidKpiCard icon={UserCheck} label="Hired candidates" value={totals.selectedTotal} hint="Hired + Hired as Intern" from="#173a52" to="#3089a6" href="/admin/job-applications" />
+        <SolidKpiCard icon={UserCheck} label="Hired candidates" value={totals.selectedTotal} hint="Hired, interns and completed interns" from="#173a52" to="#3089a6" href="/admin/job-applications" />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

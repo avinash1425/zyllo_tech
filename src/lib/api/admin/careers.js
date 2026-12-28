@@ -102,13 +102,17 @@ export async function deleteJobPosting(id) {
 }
 
 // Update a single applicant's status through the pipeline (New -> Reviewed ->
-// Shortlisted -> Interview -> Offer -> Hired / Hired as Intern, with Rejected
+// Shortlisted -> Interview -> Offer -> Hired / Hired as Intern ->
+// Internship Completed, with Rejected
 // reachable from any active stage). The DB trigger automatically
 // recomputes the parent job's open/closed status and remaining slots
 // whenever this changes (it counts HIRED_STATUSES applicants) — no manual
 // bookkeeping needed here.
-// Both are final and both fill one of the job's openings.
-export const HIRED_STATUSES = ["hired", "hired_intern"];
+// Each of these fills one of the job's openings (a completed internship keeps
+// its opening filled, so the job does not reopen by itself).
+export const HIRED_STATUSES = ["hired", "hired_intern", "internship_completed"];
+// These can't be changed again.
+export const FINAL_STATUSES = ["hired", "internship_completed"];
 
 const VALID_STATUSES = [
   "new",

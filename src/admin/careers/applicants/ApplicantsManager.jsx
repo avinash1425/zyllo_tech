@@ -11,7 +11,7 @@ import {
   X,
   Calendar,
 } from "lucide-react";
-import { HIRED_STATUSES, updateApplicationStatus } from "@/lib/api/admin/careers";
+import { FINAL_STATUSES, HIRED_STATUSES, updateApplicationStatus } from "@/lib/api/admin/careers";
 import ResumeViewer from "./ResumeViewer";
 import StatusBadge from "../../StatusBadge";
 import EmptyState from "../../EmptyState";
@@ -25,6 +25,7 @@ const STATUS_LABELS = {
   offer: "Offer",
   hired: "Hired",
   hired_intern: "Hired as Intern",
+  internship_completed: "Internship Completed",
   rejected: "Rejected",
 };
 
@@ -33,7 +34,7 @@ const STATUS_LABELS = {
 // candidate can advance (or jump straight to Hired) but never go
 // backwards through the active pipeline. Rejected is reachable from any
 // active stage, and from Rejected the only way back is to restart at New.
-const PIPELINE = ["new", "reviewed", "shortlisted", "interview", "offer", "hired", "hired_intern"];
+const PIPELINE = ["new", "reviewed", "shortlisted", "interview", "offer", "hired", "hired_intern", "internship_completed"];
 
 function formatDate(isoString) {
   return new Date(isoString).toLocaleDateString("en-IN", {
@@ -49,7 +50,8 @@ function resumeFileName(applicant) {
 }
 
 function availableStatusOptions(currentStatus) {
-  if (HIRED_STATUSES.includes(currentStatus)) return [currentStatus];
+  if (FINAL_STATUSES.includes(currentStatus)) return [currentStatus];
+  if (currentStatus === "hired_intern") return ["hired_intern", "internship_completed"];
   if (currentStatus === "rejected") return ["rejected", "new"];
   const idx = PIPELINE.indexOf(currentStatus);
   return [...PIPELINE.slice(idx), "rejected"];
@@ -182,7 +184,7 @@ export default function ApplicantsManager({ job, initialApplicants }) {
               {canEdit ? (
               <select
                 value={applicant.status}
-                disabled={isPending || HIRED_STATUSES.includes(applicant.status)}
+                disabled={isPending || FINAL_STATUSES.includes(applicant.status)}
                 onClick={(e) => e.stopPropagation()}
                 onChange={(e) => handleStatusChange(applicant.id, e.target.value)}
                 className="w-full shrink-0 rounded-lg border border-[#e7e9ee] px-3 py-2 text-sm font-medium text-[#2b303b] outline-none focus:border-[#1f4693]/60 disabled:opacity-50 sm:w-40"
@@ -306,7 +308,7 @@ export default function ApplicantsManager({ job, initialApplicants }) {
               <select
                 id="modal-status"
                 value={viewing.status}
-                disabled={isPending || HIRED_STATUSES.includes(viewing.status)}
+                disabled={isPending || FINAL_STATUSES.includes(viewing.status)}
                 onChange={(e) => handleStatusChange(viewing.id, e.target.value)}
                 className="w-full rounded-lg border border-[#e7e9ee] px-3 py-2 text-sm font-medium text-[#2b303b] outline-none focus:border-[#1f4693]/60 disabled:opacity-50"
               >
@@ -316,7 +318,7 @@ export default function ApplicantsManager({ job, initialApplicants }) {
                   </option>
                 ))}
               </select>
-              {HIRED_STATUSES.includes(viewing.status) && (
+              {FINAL_STATUSES.includes(viewing.status) && (
                 <p className="mt-1.5 text-xs text-[#676b7a]">
                   {STATUS_LABELS[viewing.status]} is final and can&apos;t be changed.
                 </p>

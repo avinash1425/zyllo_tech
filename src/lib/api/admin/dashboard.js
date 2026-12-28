@@ -116,7 +116,7 @@ export async function getTotalCounts() {
     supabase
       .from("job_applications")
       .select("id", { count: "exact", head: true })
-      .in("status", ["hired", "hired_intern"]),
+      .in("status", ["hired", "hired_intern", "internship_completed"]),
     supabase.from("job_application_views").select("id", { count: "exact", head: true }),
     // Pulling full rows (not just a count) because "Total Openings" is a
     // sum of each posting's total_openings headcount field, not a row

@@ -261,7 +261,7 @@ as $$
     left join (
       select a.job_id, count(*)::integer as hired
         from public.job_applications a
-       where a.status in ('hired', 'hired_intern')
+       where a.status in ('hired', 'hired_intern', 'internship_completed')
        group by a.job_id
     ) h on h.job_id = j.id
    where j.status = 'open';
@@ -290,7 +290,7 @@ begin
 
   select count(*) into v_selected_count
     from public.job_applications
-   where job_id = p_job_id and status in ('hired', 'hired_intern');
+   where job_id = p_job_id and status in ('hired', 'hired_intern', 'internship_completed');
 
   update public.job_postings
      set status = case
