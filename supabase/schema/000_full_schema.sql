@@ -105,7 +105,7 @@ end $$;
 
 alter table public.job_applications
   add constraint job_applications_status_check
-  check (status in ('new', 'reviewed', 'shortlisted', 'interview', 'offer', 'hired', 'rejected'));
+  check (status in ('new', 'reviewed', 'shortlisted', 'interview', 'offer', 'hired', 'hired_intern', 'rejected'));
 
 create index if not exists job_applications_job_id_idx on public.job_applications(job_id);
 
@@ -139,7 +139,7 @@ begin
 
   select count(*) into v_hired_count
     from public.job_applications
-   where job_id = p_job_id and status = 'hired';
+   where job_id = p_job_id and status in ('hired', 'hired_intern');
 
   update public.job_postings
      set status = case when v_hired_count >= v_total_openings then 'closed' else 'open' end

@@ -16,6 +16,7 @@ const STATUS_META = {
   interview: { label: "Interview", cls: "bg-[#f96706]/10 text-[#a84300] ring-[#f96706]/25", dot: "#f96706" },
   offer: { label: "Offer", cls: "bg-[#173a52]/10 text-[#173a52] ring-[#173a52]/25", dot: "#173a52" },
   hired: { label: "Hired", cls: "bg-[#3089a6]/10 text-[#216478] ring-[#3089a6]/20", dot: "#3089a6" },
+  hired_intern: { label: "Hired as Intern", cls: "bg-[#3089a6]/10 text-[#216478] ring-[#3089a6]/20", dot: "#3089a6" },
   rejected: { label: "Rejected", cls: "bg-red-50 text-red-700 ring-red-200", dot: "#dc2626" },
 };
 

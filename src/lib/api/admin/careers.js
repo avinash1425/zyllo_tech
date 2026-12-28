@@ -101,19 +101,22 @@ export async function deleteJobPosting(id) {
   return { status: "success" };
 }
 
-// Update a single applicant's status through the 7-stage pipeline (New ->
-// Reviewed -> Shortlisted -> Interview -> Offer -> Hired, with Rejected
+// Update a single applicant's status through the pipeline (New -> Reviewed ->
+// Shortlisted -> Interview -> Offer -> Hired / Hired as Intern, with Rejected
 // reachable from any active stage). The DB trigger automatically
 // recomputes the parent job's open/closed status and remaining slots
-// whenever this changes (it counts 'hired' applicants) — no manual
+// whenever this changes (it counts HIRED_STATUSES applicants) — no manual
 // bookkeeping needed here.
+// Both are final and both fill one of the job's openings.
+export const HIRED_STATUSES = ["hired", "hired_intern"];
+
 const VALID_STATUSES = [
   "new",
   "reviewed",
   "shortlisted",
   "interview",
   "offer",
-  "hired",
+  ...HIRED_STATUSES,
   "rejected",
 ];
 
@@ -202,7 +205,7 @@ export async function fetchJobPostingsWithCounts() {
   const selectedByJobId = {};
   for (const app of applications ?? []) {
     totalByJobId[app.job_id] = (totalByJobId[app.job_id] ?? 0) + 1;
-    if (app.status === "hired") {
+    if (HIRED_STATUSES.includes(app.status)) {
       selectedByJobId[app.job_id] = (selectedByJobId[app.job_id] ?? 0) + 1;
     }
   }
