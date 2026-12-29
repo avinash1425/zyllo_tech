@@ -1,4 +1,5 @@
 import { ArrowRight, Briefcase, Clock, MapPin, Users } from "lucide-react";
+import Link from "@/lib/nx/link";
 import { deptTheme } from "@/components/careers/deptTheme";
 import { parseDescription } from "@/components/careers/DescriptionBody";
 
@@ -66,7 +67,7 @@ export function excerptOf(text) {
 }
 
 export default function JobCard({ position, onDetails, onApply, featured = false }) {
-  const { title, department, description } = position;
+  const { id, title, department, description } = position;
   const theme = deptTheme(department);
   const excerpt = excerptOf(description);
   return (
@@ -79,10 +80,16 @@ export default function JobCard({ position, onDetails, onApply, featured = false
       )}
       <div className="flex flex-1 flex-col p-6 pl-7 sm:p-7 sm:pl-8">
         {department && (
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#1f4693]">{department}</p>
+          <p className={`text-sm font-bold uppercase tracking-[0.14em] text-[#1f4693] ${featured ? "pr-20" : ""}`}>{department}</p>
         )}
         <h3 className={`mt-2 break-words text-xl font-semibold leading-snug tracking-tight text-[#173a52] sm:text-[22px] ${featured ? "pr-24" : ""}`}>
-          {title}
+          {/* A real link, so search engines can reach the job page (the buttons below only open popups). */}
+          <Link
+            href={`/careers/${id}`}
+            className="rounded transition-colors hover:text-[#1f4693] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1f4693]/20"
+          >
+            {title}
+          </Link>
         </h3>
         <MetaRow position={position} className="mt-4" />
         {excerpt && <p className="mt-4 line-clamp-2 text-[15px] leading-relaxed text-[#4a5668]">{excerpt}</p>}

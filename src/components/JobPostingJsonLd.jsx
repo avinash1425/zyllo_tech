@@ -34,18 +34,11 @@ function employmentTypes(job) {
   return type;
 }
 
-// Google for Jobs requires a validThrough date or treats the posting as
-// stale after ~30 days. job_postings has no explicit expiry column, so
-// this uses a rolling 90-day window from created_at as a reasonable
-// stand-in — long enough that an actively "open" posting won't be flagged
-// expired, short enough that a forgotten posting eventually ages out of
-// rich results instead of showing indefinitely.
-function getValidThrough(createdAt) {
-  const posted = createdAt ? new Date(createdAt) : new Date();
-  const validThrough = new Date(posted);
-  validThrough.setDate(validThrough.getDate() + 90);
-  return validThrough.toISOString();
-}
+// No validThrough on purpose: job_postings has no closing date, and Google says
+// to leave the property out when the expiry date is unknown. A guessed date
+// (it used to be created_at + 90 days) marked jobs that were still open as
+// expired. Closed jobs drop out by themselves: the page becomes "not found"
+// and leaves the sitemap.
 
 // job.location is free text such as "Work From Office (Guntur)" or "Remote".
 // Google for Jobs needs a structured address with a country, so on-site roles
@@ -81,7 +74,6 @@ export default function JobPostingJsonLd({ job }) {
     title: job.title,
     description: job.description || `${job.title} at ${LEGAL_NAME}.`,
     datePosted: job.created_at || undefined,
-    validThrough: getValidThrough(job.created_at),
     employmentType: employmentTypes(job),
     hiringOrganization: {
       "@type": "Organization",

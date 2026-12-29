@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
@@ -49,8 +49,25 @@ function legacyRedirectStubs() {
 // dist/llms-full.txt: the full text of every service page (summary, what is
 // included, FAQ) plus the company facts from public/llms.txt, in one plain
 // file for AI assistants (llmstxt.org convention). Built from the same data
-// the pages render, so it cannot drift from the site.
-function llmsFullTxt() {
+// the pages render, so it cannot drift from the site. Published blog posts and
+// open jobs come from the database; if it cannot be reached they are left out
+// and the build continues.
+async function publicRows(env, table, query) {
+  try {
+    const key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${table}?${query}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.warn(`[llms-full] ${table} left out: ${err.message}`);
+    return [];
+  }
+}
+
+function llmsFullTxt(env) {
   return {
     name: "llms-full-txt",
     apply: "build",
@@ -69,6 +86,27 @@ function llmsFullTxt() {
           parts.push("### Frequently asked questions", "");
           for (const f of s.faqs) parts.push(`Q: ${f.q}`, `A: ${f.a}`, "");
         }
+      }
+      const [posts, jobs] = await Promise.all([
+        publicRows(env, "blog_posts", "select=title,slug,excerpt,content,created_at&status=eq.published&order=created_at.desc"),
+        publicRows(env, "job_postings", "select=id,title,location,employment_type&status=eq.open&order=created_at.desc"),
+      ]);
+      if (posts.length) {
+        parts.push("# Blog articles in full", "");
+        for (const p of posts) {
+          parts.push(`## ${p.title}`, "", `URL: ${SITE}/blog/${p.slug}`, `Published: ${p.created_at.slice(0, 10)}`, "");
+          if (p.excerpt) parts.push(p.excerpt, "");
+          // Post headings sit one level below the article title.
+          if (p.content) parts.push(p.content.trim().replace(/^(#{2,5}) /gm, "#$1 "), "");
+        }
+      }
+      if (jobs.length) {
+        parts.push("# Open jobs", "");
+        for (const j of jobs) {
+          const facts = [j.location, j.employment_type].filter(Boolean).join(", ");
+          parts.push(`- [${j.title}](${SITE}/careers/${j.id})${facts ? `: ${facts}` : ""}`);
+        }
+        parts.push("");
       }
       this.emitFile({ type: "asset", fileName: "llms-full.txt", source: parts.join("\n") });
     },
@@ -102,7 +140,7 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     preloadHomePage(),
     legacyRedirectStubs(),
-    llmsFullTxt(),
+    llmsFullTxt(loadEnv(mode, __dirname, "VITE_")),
     // Static prerendering for SEO, production builds only. Without it every
     // URL ships the same empty shell, so crawlers that do not run JavaScript
     // (GPTBot, ClaudeBot, PerplexityBot, Common Crawl, often Bing) see one

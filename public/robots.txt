@@ -10,35 +10,25 @@ Disallow: /api
 # AI assistants and answer engines (AEO/GEO): explicitly welcomed so
 # Zyllo Tech content can be read, summarized and cited. See /llms.txt
 # for a structured content summary aimed at these systems.
+# A crawler follows only the group that names it, so the private areas
+# are repeated here.
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-Web
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Perplexity-User
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: CCBot
 Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /employee
+Disallow: /dashboard
+Disallow: /signup
+Disallow: /api
 
 User-agent: Bytespider
 Disallow: /

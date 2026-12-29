@@ -8,7 +8,7 @@ import ContactCTA from "@/sections/ContactCTA";
 import { supabase } from "@/lib/supabase/client";
 import { useAsync } from "@/lib/use-async";
 import { safeImageUrl } from "@/lib/safe-image-url";
-import { SITE_URL, OG_IMAGE_PATH } from "@/lib/site-config";
+import { SITE_URL, SITE_NAME, OG_IMAGE_PATH } from "@/lib/site-config";
 import BlogContent from "@/components/BlogContent";
 import Seo from "@/components/Seo";
 import ArticleJsonLd from "@/components/ArticleJsonLd";
@@ -57,10 +57,15 @@ export default function BlogPostPage() {
 
   const image = safeImageUrl(post.featured_image_url) || `${SITE_URL}${OG_IMAGE_PATH}`;
 
+  // Search results cut titles at about 60 characters, so a long post title goes
+  // without the " | Zyllo Tech" suffix.
+  const fitsSuffix = `${post.title} | ${SITE_NAME}`.length <= 65;
+
   return (
     <>
       <Seo
         title={post.title}
+        absoluteTitle={fitsSuffix ? undefined : post.title}
         description={post.excerpt || undefined}
         path={`/blog/${post.slug}`}
         image={image}
