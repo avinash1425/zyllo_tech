@@ -118,6 +118,8 @@ export default function Header() {
     if (!isMenuOpen) return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Lets the cookie banner step aside so it does not cover the menu's buttons.
+    document.documentElement.toggleAttribute("data-zt-menu", true);
     function onKey(e) {
       if (e.key === "Escape") setIsMenuOpen(false);
     }
@@ -128,6 +130,7 @@ export default function Header() {
     window.addEventListener("resize", onResize);
     return () => {
       document.body.style.overflow = prev;
+      document.documentElement.removeAttribute("data-zt-menu");
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };

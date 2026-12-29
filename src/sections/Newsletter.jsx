@@ -30,7 +30,7 @@ export default function Newsletter() {
               required
               placeholder="you@company.com"
               aria-label="Email address"
-              className="w-full flex-1 rounded-lg border border-[#e7e9ee] bg-white px-4 py-3 text-sm text-[#2b303b] placeholder:text-[#676b7a]/60 outline-none transition-all duration-200 focus:border-[#f7941e]/60 focus:ring-4 focus:ring-[#f7941e]/10"
+              className="w-full flex-1 rounded-lg border border-[#e7e9ee] bg-white px-4 py-3 text-base text-[#2b303b] lg:text-sm placeholder:text-[#676b7a]/60 outline-none transition-all duration-200 focus:border-[#f7941e]/60 focus:ring-4 focus:ring-[#f7941e]/10"
             />
             <button
               type="submit"

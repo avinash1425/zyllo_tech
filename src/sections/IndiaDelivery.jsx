@@ -54,12 +54,12 @@ export default function IndiaDelivery() {
             </p>
 
             <nav aria-label="Core services" className="mt-6">
-              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              <ul className="flex flex-wrap gap-x-5">
                 {LINKS.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f4693] underline-offset-4 hover:underline"
+                      className="inline-flex items-center gap-1 py-1.5 text-sm font-semibold text-[#1f4693] underline-offset-4 hover:underline"
                     >
                       {link.label}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

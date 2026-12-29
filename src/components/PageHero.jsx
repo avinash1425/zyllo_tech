@@ -67,7 +67,7 @@ export default function PageHero({
           <div className={structured ? "lg:col-span-7" : ""}>
             {breadcrumbLabel && (
               <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/55">
-                <Link href="/" className="transition-colors hover:text-white">
+                <Link href="/" className="-my-1.5 py-1.5 transition-colors hover:text-white">
                   Home
                 </Link>
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

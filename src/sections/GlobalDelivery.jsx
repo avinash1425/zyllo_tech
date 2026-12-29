@@ -95,12 +95,12 @@ export default function GlobalDelivery({
 
             <nav aria-label="Explore Zyllo Tech" className="mt-6">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6c7889]">Explore</p>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              <ul className="mt-3 flex flex-wrap gap-x-5">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f4693] underline-offset-4 hover:underline"
+                      className="inline-flex items-center gap-1 py-1.5 text-sm font-semibold text-[#1f4693] underline-offset-4 hover:underline"
                     >
                       {link.label}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

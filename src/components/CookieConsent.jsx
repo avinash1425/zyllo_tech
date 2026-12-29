@@ -47,7 +47,7 @@ export default function CookieConsent() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-3 sm:px-4" style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+      <div className="pointer-events-none fixed inset-x-0 z-[60] flex max-lg:[html[data-zt-menu]_&]:hidden justify-center px-3 sm:px-4" style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}>
         <div className="zt-cookie-pop pointer-events-auto w-fit max-w-[calc(100vw-1.5rem)] rounded-[28px] bg-gradient-to-r from-[#3089a6] via-[#f96706] to-[#ffb15c] p-[2px] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.10)] lg:rounded-full">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-[26px] bg-white px-4 py-2 lg:rounded-full lg:pr-2">
             <Cookie className="h-4 w-4 shrink-0 text-[#f96706]" aria-hidden="true" />

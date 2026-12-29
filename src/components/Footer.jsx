@@ -79,7 +79,7 @@ function FooterLink({ href, children }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-1.5 text-[#c9cfdb] transition-all duration-200 hover:translate-x-1 hover:text-white"
+      className="group inline-flex items-center gap-1.5 py-1.5 text-[#c9cfdb] transition-all duration-200 hover:translate-x-1 hover:text-white"
     >
       <ArrowRight
         aria-hidden="true"
@@ -102,7 +102,7 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-[#131c2a] text-neutral-100">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-12 sm:pb-12 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-y-10 gap-x-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="sm:col-span-2 lg:col-span-1">
             {/* White card behind the logo guarantees full contrast no
@@ -138,7 +138,7 @@ export default function Footer() {
                   type="email"
                   required
                   placeholder="you@company.com"
-                  className="h-11 min-w-0 flex-1 bg-white/[0.05] px-3.5 text-[12.5px] text-white placeholder:text-[#8b93a3] outline-none"
+                  className="h-11 min-w-0 flex-1 bg-white/[0.05] px-3.5 text-base text-white lg:text-[12.5px] placeholder:text-[#8b93a3] outline-none"
                 />
                 <button
                   type="submit"
@@ -153,7 +153,7 @@ export default function Footer() {
 
           <nav aria-label="Company">
             <FooterHeading>Company</FooterHeading>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
+            <ul className="mt-2.5 text-[13.5px]">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{link.label}</FooterLink>
@@ -164,7 +164,7 @@ export default function Footer() {
 
           <nav aria-label="Services">
             <FooterHeading>Services</FooterHeading>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
+            <ul className="mt-2.5 text-[13.5px]">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href}>{link.label}</FooterLink>
@@ -175,11 +175,11 @@ export default function Footer() {
 
           <div>
             <FooterHeading>Get in Touch</FooterHeading>
-            <ul className="mt-4 space-y-3 text-[13.5px] text-[#c9cfdb]">
+            <ul className="mt-2.5 text-[13.5px] text-[#c9cfdb]">
               <li>
                 <a
                   href="mailto:info@zyllotech.com"
-                  className="group flex items-start gap-2.5 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                  className="group flex items-start gap-2.5 py-1.5 transition-all duration-200 hover:translate-x-1 hover:text-white"
                 >
                   <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f96706]" aria-hidden="true" />
                   <span className="break-all">info@zyllotech.com</span>
@@ -188,13 +188,13 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+917075773680"
-                  className="group flex items-start gap-2.5 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                  className="group flex items-start gap-2.5 py-1.5 transition-all duration-200 hover:translate-x-1 hover:text-white"
                 >
                   <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f96706]" aria-hidden="true" />
                   <span>+91 70757 73680</span>
                 </a>
               </li>
-              <li className="group flex items-start gap-2.5 transition-transform duration-200 hover:translate-x-1">
+              <li className="group flex items-start gap-2.5 py-1.5 transition-transform duration-200 hover:translate-x-1">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f96706]" aria-hidden="true" />
                 <span className="transition-colors duration-200 group-hover:text-white">India</span>
               </li>
@@ -236,12 +236,12 @@ export default function Footer() {
               </span>
             </span>
           </div>
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] text-[#c9cfdb]">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 text-[12.5px] text-[#c9cfdb]">
             <li>
               <button
                 type="button"
                 onClick={() => setOpenLegal("privacy")}
-                className="transition-colors duration-200 hover:text-white"
+                className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
               >
                 Privacy Policy
               </button>
@@ -250,7 +250,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => setOpenLegal("terms")}
-                className="transition-colors duration-200 hover:text-white"
+                className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
               >
                 Terms &amp; Conditions
               </button>
@@ -259,7 +259,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={openCookieSettings}
-                className="transition-colors duration-200 hover:text-white"
+                className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
               >
                 Cookie Settings
               </button>
@@ -267,7 +267,7 @@ export default function Footer() {
             <li>
               <Link
                 href="/sitemap"
-                className="transition-colors duration-200 hover:text-white"
+                className="inline-block py-1.5 transition-colors duration-200 hover:text-white"
               >
                 Sitemap
               </Link>

@@ -177,7 +177,7 @@ export default function AISearchBar() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="e.g. Do you build mobile apps?"
-                  className="flex-1 border-none bg-transparent text-sm text-[#1d2735] placeholder:text-[#6c7889]/60 focus:outline-none"
+                  className="flex-1 border-none bg-transparent text-base text-[#1d2735] lg:text-sm placeholder:text-[#6c7889]/60 focus:outline-none"
                 />
                 <button
                   type="submit"

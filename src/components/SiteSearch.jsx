@@ -190,7 +190,7 @@ export default function SiteSearch({ variant = "desktop" }) {
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Search anything about Zyllo Tech…"
-                  className="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-[#2b303b] outline-none placeholder:text-[#676b7a]/50 sm:text-base"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-[#2b303b] outline-none placeholder:text-[#676b7a]/50"
                 />
                 <button
                   type="button"

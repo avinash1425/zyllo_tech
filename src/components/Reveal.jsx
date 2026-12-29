@@ -3,80 +3,63 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Wraps a section and animates it into view as it enters the viewport —
- * scrolling down: rises up from below, scaling/fading in.
- * scrolling up: drops down from above, scaling/fading in.
- * Re-triggers every time the section crosses in or out of view, in either direction.
+ * Wraps a section and fades it up into place the first time it enters the
+ * viewport. It triggers as soon as the section's top edge appears, however tall
+ * the section is, and it never hides again, so scrolling never shows a blank area.
  */
 export default function Reveal({ children, delay = 0, className = "" }) {
   const ref = useRef(null);
-  const [state, setState] = useState("hidden-down"); // hidden-down | hidden-up | visible
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
-    let lastY = window.scrollY;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        lastY = window.scrollY;
-
         if (entry.isIntersecting) {
-          setState("visible");
-        } else {
-          // Leaving the viewport — decide which side it exited from so the
-          // next entrance animates from the matching direction.
-          const rect = entry.boundingClientRect;
-          const exitedAbove = rect.top < 0;
-          setState(exitedAbove ? "hidden-up" : "hidden-down");
+          setVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
+      // The huge top margin also counts sections already passed, so a fast jump
+      // (End key, anchor link) cannot leave one hidden above the screen.
+      { threshold: 0, rootMargin: "100000px 0px 0px 0px" }
     );
 
-    const handleScroll = () => {
-      lastY = window.scrollY;
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
     observer.observe(node);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div
       ref={ref}
-      className={`zt-reveal-wrap zt-reveal-${state} ${className}`}
-      style={{ transitionDelay: state === "visible" ? `${delay}ms` : "0ms" }}
+      className={`zt-reveal-wrap ${visible ? "zt-reveal-visible" : "zt-reveal-hidden"} ${className}`}
+      style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
     >
       {children}
 
       <style>{`
         .zt-reveal-wrap {
           overflow: clip;
-          transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 1s cubic-bezier(0.16, 1, 0.3, 1),
-            filter 1s cubic-bezier(0.16, 1, 0.3, 1);
-          will-change: opacity, transform, filter;
+          transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+            filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .zt-reveal-hidden-down {
+        .zt-reveal-hidden {
           opacity: 0;
           filter: blur(5px);
-          transform: scale(0.97) translateY(48px);
-        }
-        .zt-reveal-hidden-up {
-          opacity: 0;
-          filter: blur(5px);
-          transform: scale(0.97) translateY(-48px);
+          transform: scale(0.97) translateY(24px);
         }
         .zt-reveal-visible {
           opacity: 1;
-          filter: blur(0px);
-          transform: scale(1) translateY(0);
+          filter: none;
+          transform: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .zt-reveal-wrap {
+            transition: none;
+          }
         }
       `}</style>
     </div>

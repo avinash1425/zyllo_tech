@@ -92,10 +92,10 @@ export default function OfficeLocation() {
           </div>
 
           <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-[#e2e5ea] bg-[#eef1f5] shadow-2xl shadow-[#1f4693]/10 lg:min-h-[420px]">
-            {/* Fallback sits behind the iframe; visible if the embed is blocked or fails to render. */}
+            {/* Fallback sits behind the iframe; visible while the embed loads, or if it is blocked. */}
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
               <MapPin className="h-8 w-8 text-[#3089a6]" aria-hidden="true" />
-              <p className="text-[15px] text-[#4a5668]">The map couldn&apos;t be loaded.</p>
+              <p className="text-[15px] text-[#4a5668]">Our office is in Guntur, Andhra Pradesh.</p>
               <a
                 href={MAP_OPEN_URL}
                 target="_blank"

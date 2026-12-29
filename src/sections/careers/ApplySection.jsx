@@ -46,7 +46,7 @@ export default function ApplySection({ jobs, selectedJobId, onSelectJob, onViewO
               Questions?
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="font-semibold text-white underline underline-offset-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                className="py-1 font-semibold text-white underline underline-offset-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
               >
                 {CONTACT_INFO.email}
               </a>
